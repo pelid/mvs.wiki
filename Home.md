@@ -12,3 +12,4 @@ Welcome to the Model-View-Saga wiki!
 - Механизм быстрого и простого подключения thirdparties. Чтобы по-минимуму думать.
 - фиксированная структура проекта: pages и features. По факту, в роутер можно отдавать названия модулей?
 - pluggable contrib apps и candidate apps (что еще не дозрели до contrib)
+- хорошая поддержка Hot Module Replacement "из коробки": на уровне View и на уровне роутера
