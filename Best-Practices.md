@@ -18,3 +18,26 @@
 ## Promises для глобальных саг
 
 Пример. Есть глобально доступная сага fetchOrder, она в фоне обновляет заказ. Также есть страница /order/${id}  зависящая от подгрузки заказа. В таком случае полезно создать специальную функцию waitForOrder работающую в связке с fetchOrder: создается promise, привязывается к id заказа, `yield call(promiseObject)`.
+
+## fetchObjectOr404 pattern
+
+Удобно создавать специальные саги для подгрузки необходимых для страницы данных: fetchOrderOr404, fetchDashboardOr404. Они легко поддаются группировке через `yield join([...])`. Еще лучше создать helper `function* blockTill(...fetchers, config)`.
+
+## Структура проекта
+
+```
+initial logic
+  global store
+  global sagas + несколько controlChannel.put
+  
+  layout.tag.html
+
+  routingSaga
+    middlewares
+    common context
+    routes
+
+  pages
+```
+
+TODO. Определить место для компонентов: riot tags и связанных с ними саг
